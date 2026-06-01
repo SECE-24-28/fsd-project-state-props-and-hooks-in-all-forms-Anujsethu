@@ -6,7 +6,6 @@ import data from '../data/data.json';
 
 export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false);
-  const { user } = useAuth();
   const unread = data.notifications.filter(n => !n.read).length;
 
   return (
