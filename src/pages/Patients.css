@@ -1,0 +1,9 @@
+.table-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.icon-action { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: all var(--transition); }
+.icon-action:hover { background: var(--primary-light); color: var(--primary); }
+.icon-action.danger:hover { background: var(--danger-light); color: var(--danger); }
+.patient-detail-header { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.patient-detail-header h3 { font-size: 18px; font-weight: 700; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.detail-label { font-size: 12px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-value { font-size: 14px; color: var(--text-primary); font-weight: 600; margin-top: 2px; }

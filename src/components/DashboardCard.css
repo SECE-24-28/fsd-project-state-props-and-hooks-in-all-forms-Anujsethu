@@ -1,0 +1,24 @@
+.dash-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.dash-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+.dash-card-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dash-card-info { flex: 1; }
+.dash-card-title { font-size: 13px; color: var(--text-secondary); font-weight: 500; margin-bottom: 6px; }
+.dash-card-value { font-size: 28px; font-weight: 700; color: var(--text-primary); line-height: 1; margin-bottom: 6px; }
+.dash-card-sub { font-size: 12px; color: var(--text-muted); }
+.dash-card-trend { font-size: 12px; font-weight: 500; }
+.dash-card-trend.up { color: var(--success); }
+.dash-card-trend.down { color: var(--danger); }
+.dash-card-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}

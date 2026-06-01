@@ -1,0 +1,77 @@
+{
+  "patients": [
+    { "id": 1, "name": "Alice Johnson", "age": 34, "gender": "Female", "phone": "555-0101", "email": "alice@email.com", "blood": "A+", "doctor": "Dr. Smith", "status": "Active", "date": "2024-01-15", "condition": "Hypertension" },
+    { "id": 2, "name": "Bob Martinez", "age": 52, "gender": "Male", "phone": "555-0102", "email": "bob@email.com", "blood": "O+", "doctor": "Dr. Patel", "status": "Active", "date": "2024-01-18", "condition": "Diabetes" },
+    { "id": 3, "name": "Carol White", "age": 28, "gender": "Female", "phone": "555-0103", "email": "carol@email.com", "blood": "B+", "doctor": "Dr. Lee", "status": "Discharged", "date": "2024-01-20", "condition": "Fracture" },
+    { "id": 4, "name": "David Brown", "age": 45, "gender": "Male", "phone": "555-0104", "email": "david@email.com", "blood": "AB-", "doctor": "Dr. Smith", "status": "Active", "date": "2024-01-22", "condition": "Asthma" },
+    { "id": 5, "name": "Eva Green", "age": 61, "gender": "Female", "phone": "555-0105", "email": "eva@email.com", "blood": "A-", "doctor": "Dr. Patel", "status": "Critical", "date": "2024-01-25", "condition": "Cardiac" },
+    { "id": 6, "name": "Frank Lee", "age": 39, "gender": "Male", "phone": "555-0106", "email": "frank@email.com", "blood": "O-", "doctor": "Dr. Lee", "status": "Active", "date": "2024-02-01", "condition": "Migraine" },
+    { "id": 7, "name": "Grace Kim", "age": 23, "gender": "Female", "phone": "555-0107", "email": "grace@email.com", "blood": "B-", "doctor": "Dr. Smith", "status": "Active", "date": "2024-02-03", "condition": "Anemia" },
+    { "id": 8, "name": "Henry Wilson", "age": 57, "gender": "Male", "phone": "555-0108", "email": "henry@email.com", "blood": "A+", "doctor": "Dr. Patel", "status": "Discharged", "date": "2024-02-05", "condition": "Arthritis" }
+  ],
+  "doctors": [
+    { "id": 1, "name": "Dr. James Smith", "specialization": "Cardiologist", "experience": 12, "phone": "555-0201", "email": "jsmith@hospital.com", "status": "Available", "patients": 48, "rating": 4.9, "avatar": "JS", "color": "#0EA5E9", "department": "Cardiology", "schedule": "Mon-Fri" },
+    { "id": 2, "name": "Dr. Priya Patel", "specialization": "Endocrinologist", "experience": 8, "phone": "555-0202", "email": "ppatel@hospital.com", "status": "Busy", "patients": 35, "rating": 4.7, "avatar": "PP", "color": "#8B5CF6", "department": "Endocrinology", "schedule": "Mon-Thu" },
+    { "id": 3, "name": "Dr. Kevin Lee", "specialization": "Orthopedic", "experience": 15, "phone": "555-0203", "email": "klee@hospital.com", "status": "Available", "patients": 52, "rating": 4.8, "avatar": "KL", "color": "#22C55E", "department": "Orthopedics", "schedule": "Tue-Sat" },
+    { "id": 4, "name": "Dr. Sarah Chen", "specialization": "Neurologist", "experience": 10, "phone": "555-0204", "email": "schen@hospital.com", "status": "Off Duty", "patients": 29, "rating": 4.6, "avatar": "SC", "color": "#F59E0B", "department": "Neurology", "schedule": "Mon-Fri" },
+    { "id": 5, "name": "Dr. Omar Hassan", "specialization": "Pediatrician", "experience": 7, "phone": "555-0205", "email": "ohassan@hospital.com", "status": "Available", "patients": 61, "rating": 4.9, "avatar": "OH", "color": "#EF4444", "department": "Pediatrics", "schedule": "Mon-Sat" },
+    { "id": 6, "name": "Dr. Lisa Park", "specialization": "Dermatologist", "experience": 9, "phone": "555-0206", "email": "lpark@hospital.com", "status": "Available", "patients": 44, "rating": 4.7, "avatar": "LP", "color": "#EC4899", "department": "Dermatology", "schedule": "Wed-Sun" }
+  ],
+  "appointments": [
+    { "id": 1, "patient": "Alice Johnson", "doctor": "Dr. James Smith", "department": "Cardiology", "date": "2024-02-10", "time": "09:00 AM", "status": "Confirmed", "type": "Consultation" },
+    { "id": 2, "patient": "Bob Martinez", "doctor": "Dr. Priya Patel", "department": "Endocrinology", "date": "2024-02-10", "time": "10:30 AM", "status": "Pending", "type": "Follow-up" },
+    { "id": 3, "patient": "Carol White", "doctor": "Dr. Kevin Lee", "department": "Orthopedics", "date": "2024-02-10", "time": "11:00 AM", "status": "Confirmed", "type": "Check-up" },
+    { "id": 4, "patient": "David Brown", "doctor": "Dr. James Smith", "department": "Cardiology", "date": "2024-02-11", "time": "09:30 AM", "status": "Cancelled", "type": "Consultation" },
+    { "id": 5, "patient": "Eva Green", "doctor": "Dr. Priya Patel", "department": "Endocrinology", "date": "2024-02-11", "time": "02:00 PM", "status": "Confirmed", "type": "Emergency" },
+    { "id": 6, "patient": "Frank Lee", "doctor": "Dr. Sarah Chen", "department": "Neurology", "date": "2024-02-12", "time": "03:30 PM", "status": "Pending", "type": "Consultation" },
+    { "id": 7, "patient": "Grace Kim", "doctor": "Dr. Omar Hassan", "department": "Pediatrics", "date": "2024-02-12", "time": "04:00 PM", "status": "Confirmed", "type": "Check-up" },
+    { "id": 8, "patient": "Henry Wilson", "doctor": "Dr. Kevin Lee", "department": "Orthopedics", "date": "2024-02-13", "time": "10:00 AM", "status": "Completed", "type": "Follow-up" }
+  ],
+  "departments": [
+    { "id": 1, "name": "Cardiology", "head": "Dr. James Smith", "doctors": 5, "patients": 48, "beds": 20, "icon": "❤️" },
+    { "id": 2, "name": "Endocrinology", "head": "Dr. Priya Patel", "doctors": 3, "patients": 35, "beds": 15, "icon": "🔬" },
+    { "id": 3, "name": "Orthopedics", "head": "Dr. Kevin Lee", "doctors": 4, "patients": 52, "beds": 25, "icon": "🦴" },
+    { "id": 4, "name": "Neurology", "head": "Dr. Sarah Chen", "doctors": 4, "patients": 29, "beds": 18, "icon": "🧠" },
+    { "id": 5, "name": "Pediatrics", "head": "Dr. Omar Hassan", "doctors": 6, "patients": 61, "beds": 30, "icon": "👶" },
+    { "id": 6, "name": "Dermatology", "head": "Dr. Lisa Park", "doctors": 3, "patients": 44, "beds": 10, "icon": "🩺" }
+  ],
+  "billing": [
+    { "id": "INV-001", "patient": "Alice Johnson", "date": "2024-01-15", "amount": 1250.00, "status": "Paid", "type": "Consultation" },
+    { "id": "INV-002", "patient": "Bob Martinez", "date": "2024-01-18", "amount": 3400.00, "status": "Pending", "type": "Surgery" },
+    { "id": "INV-003", "patient": "Carol White", "date": "2024-01-20", "amount": 890.00, "status": "Paid", "type": "X-Ray" },
+    { "id": "INV-004", "patient": "David Brown", "date": "2024-01-22", "amount": 560.00, "status": "Overdue", "type": "Consultation" },
+    { "id": "INV-005", "patient": "Eva Green", "date": "2024-01-25", "amount": 7800.00, "status": "Paid", "type": "Emergency" },
+    { "id": "INV-006", "patient": "Frank Lee", "date": "2024-02-01", "amount": 420.00, "status": "Pending", "type": "Lab Test" }
+  ],
+  "staff": [
+    { "id": 1, "name": "Maria Santos", "role": "Head Nurse", "department": "Cardiology", "phone": "555-0301", "status": "Active", "shift": "Morning", "joined": "2020-03-15" },
+    { "id": 2, "name": "Tom Baker", "role": "Lab Technician", "department": "Pathology", "phone": "555-0302", "status": "Active", "shift": "Evening", "joined": "2021-06-01" },
+    { "id": 3, "name": "Nina Patel", "role": "Pharmacist", "department": "Pharmacy", "phone": "555-0303", "status": "Active", "shift": "Morning", "joined": "2019-11-20" },
+    { "id": 4, "name": "Chris Evans", "role": "Radiologist", "department": "Radiology", "phone": "555-0304", "status": "On Leave", "shift": "Night", "joined": "2022-01-10" },
+    { "id": 5, "name": "Amy Turner", "role": "Receptionist", "department": "Admin", "phone": "555-0305", "status": "Active", "shift": "Morning", "joined": "2023-04-05" }
+  ],
+  "notifications": [
+    { "id": 1, "title": "New Appointment Booked", "message": "Alice Johnson booked an appointment with Dr. Smith for Feb 10.", "time": "5 min ago", "read": false, "category": "appointment" },
+    { "id": 2, "title": "Lab Results Ready", "message": "Blood test results for Bob Martinez are now available.", "time": "1 hour ago", "read": false, "category": "lab" },
+    { "id": 3, "title": "Payment Received", "message": "Invoice INV-001 has been paid by Alice Johnson.", "time": "2 hours ago", "read": true, "category": "billing" },
+    { "id": 4, "title": "Critical Patient Alert", "message": "Eva Green's condition requires immediate attention.", "time": "3 hours ago", "read": false, "category": "alert" },
+    { "id": 5, "title": "Doctor Schedule Updated", "message": "Dr. Kevin Lee updated availability for next week.", "time": "5 hours ago", "read": true, "category": "schedule" },
+    { "id": 6, "title": "New Staff Member", "message": "Amy Turner has joined as Receptionist.", "time": "1 day ago", "read": true, "category": "staff" }
+  ],
+  "revenueChart": [
+    { "month": "Aug", "revenue": 42000, "expenses": 28000 },
+    { "month": "Sep", "revenue": 48000, "expenses": 31000 },
+    { "month": "Oct", "revenue": 45000, "expenses": 29000 },
+    { "month": "Nov", "revenue": 52000, "expenses": 33000 },
+    { "month": "Dec", "revenue": 58000, "expenses": 35000 },
+    { "month": "Jan", "revenue": 61000, "expenses": 37000 }
+  ],
+  "patientChart": [
+    { "month": "Aug", "new": 45, "discharged": 38 },
+    { "month": "Sep", "new": 52, "discharged": 44 },
+    { "month": "Oct", "new": 48, "discharged": 41 },
+    { "month": "Nov", "new": 61, "discharged": 55 },
+    { "month": "Dec", "new": 55, "discharged": 49 },
+    { "month": "Jan", "new": 67, "discharged": 58 }
+  ]
+}
