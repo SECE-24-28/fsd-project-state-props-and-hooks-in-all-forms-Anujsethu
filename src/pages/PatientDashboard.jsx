@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, FileText, CreditCard, Pill, Bell, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { Calendar, FileText, CreditCard, Pill, Bell, Clock } from 'lucide-react';
 import { useAuth } from '../context/AppContext';
 import { Link } from 'react-router-dom';
 import data from '../data/data.json';

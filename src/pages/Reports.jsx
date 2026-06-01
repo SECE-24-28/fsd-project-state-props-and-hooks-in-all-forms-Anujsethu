@@ -1,6 +1,6 @@
 import React from 'react';
 import { Download, TrendingUp } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import data from '../data/data.json';
 import toast from 'react-hot-toast';
 import './Reports.css';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Stethoscope, Calendar, DollarSign, TrendingUp, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { Users, Stethoscope, Calendar, DollarSign, TrendingUp, Clock } from 'lucide-react';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import DashboardCard from '../components/DashboardCard';
 import data from '../data/data.json';

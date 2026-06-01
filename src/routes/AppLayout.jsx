@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Outlet, useNavigate, Navigate } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
-import { useAuth } from '../context/AppContext';
 import data from '../data/data.json';
 
 export default function AppLayout() {
