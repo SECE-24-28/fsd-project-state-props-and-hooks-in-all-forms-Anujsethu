@@ -33,14 +33,16 @@ export function AuthProvider({ children }) {
   });
 
   const login = (email, password, selectedRole) => {
-    // Check demo accounts first
     const demo = DEMO_ACCOUNTS.find(a => a.email === email && a.password === password);
     if (demo) {
       setUser(demo);
       localStorage.setItem('hms_user', JSON.stringify(demo));
+      // Session storage: temporary session info
+      sessionStorage.setItem('hms_session_user', JSON.stringify({ name: demo.name, email: demo.email, role: demo.role }));
+      sessionStorage.setItem('hms_session_role', demo.role);
+      sessionStorage.setItem('hms_login_time', new Date().toISOString());
       return { success: true, role: demo.role };
     }
-    // Allow any valid email + 6+ char password, assign role from selectedRole
     if (email && password.length >= 6) {
       const initials = email.split('@')[0].slice(0, 2).toUpperCase();
       const userData = {
@@ -58,6 +60,9 @@ export function AuthProvider({ children }) {
       };
       setUser(userData);
       localStorage.setItem('hms_user', JSON.stringify(userData));
+      sessionStorage.setItem('hms_session_user', JSON.stringify({ name: userData.name, email: userData.email, role: userData.role }));
+      sessionStorage.setItem('hms_session_role', userData.role);
+      sessionStorage.setItem('hms_login_time', new Date().toISOString());
       return { success: true, role: userData.role };
     }
     return { success: false };
@@ -66,6 +71,9 @@ export function AuthProvider({ children }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('hms_user');
+    sessionStorage.removeItem('hms_session_user');
+    sessionStorage.removeItem('hms_session_role');
+    sessionStorage.removeItem('hms_login_time');
   };
 
   const updateUser = (updates) => {

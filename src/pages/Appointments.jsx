@@ -2,14 +2,24 @@ import React, { useState } from 'react';
 import { Plus, Edit2, Trash2, Calendar } from 'lucide-react';
 import SearchBar from '../components/SearchBar';
 import Modal from '../components/Modal';
-import data from '../data/data.json';
+import { useHospital } from '../context/HospitalContext';
 import toast from 'react-hot-toast';
 
 const empty = { patient: '', doctor: '', department: '', date: '', time: '', type: 'Consultation', status: 'Pending' };
 const statusColor = s => s === 'Confirmed' ? 'badge-success' : s === 'Pending' ? 'badge-warning' : s === 'Cancelled' ? 'badge-danger' : 'badge-primary';
 
+// AppointmentCard component — demonstrates props usage
+function AppointmentCard({ patientName, doctorName, appointmentDate, status }) {
+  return (
+    <div style={{ padding: '6px 0', fontSize: 13, borderBottom: '1px solid var(--border)' }}>
+      <strong>{patientName}</strong> with {doctorName} on {appointmentDate}
+      <span className={`badge ${statusColor(status)}`} style={{ marginLeft: 8 }}>{status}</span>
+    </div>
+  );
+}
+
 export default function Appointments() {
-  const [appointments, setAppointments] = useState(data.appointments);
+  const { appointments, addAppointment, updateAppointment, deleteAppointment, patients, doctors } = useHospital();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [modal, setModal] = useState(null);
@@ -28,6 +38,7 @@ export default function Appointments() {
     if (!form.patient.trim()) e.patient = 'Required';
     if (!form.doctor.trim()) e.doctor = 'Required';
     if (!form.date) e.date = 'Required';
+    else if (new Date(form.date) < new Date(new Date().toDateString())) e.date = 'Date cannot be in the past';
     if (!form.time) e.time = 'Required';
     return e;
   };
@@ -36,16 +47,16 @@ export default function Appointments() {
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     if (modal === 'add') {
-      setAppointments(a => [...a, { ...form, id: Date.now() }]);
+      addAppointment(form);
       toast.success('Appointment booked');
     } else {
-      setAppointments(a => a.map(x => x.id === selected.id ? { ...form, id: selected.id } : x));
+      updateAppointment({ ...form, id: selected.id });
       toast.success('Appointment updated');
     }
     setModal(null);
   };
 
-  const handleDelete = id => { setAppointments(a => a.filter(x => x.id !== id)); toast.success('Appointment removed'); };
+  const handleDelete = id => { deleteAppointment(id); toast.success('Appointment removed'); };
   const set = f => e => setForm(v => ({ ...v, [f]: e.target.value }));
 
   return (
@@ -113,7 +124,7 @@ export default function Appointments() {
             <label className="form-label">Patient *</label>
             <select className={`form-control ${errors.patient ? 'error' : ''}`} value={form.patient} onChange={set('patient')}>
               <option value="">Select patient</option>
-              {data.patients.map(p => <option key={p.id}>{p.name}</option>)}
+              {patients.map(p => <option key={p.id}>{p.name}</option>)}
             </select>
             {errors.patient && <span className="form-error">{errors.patient}</span>}
           </div>
@@ -121,7 +132,7 @@ export default function Appointments() {
             <label className="form-label">Doctor *</label>
             <select className={`form-control ${errors.doctor ? 'error' : ''}`} value={form.doctor} onChange={set('doctor')}>
               <option value="">Select doctor</option>
-              {data.doctors.map(d => <option key={d.id}>{d.name}</option>)}
+              {doctors.map(d => <option key={d.id}>{d.name}</option>)}
             </select>
             {errors.doctor && <span className="form-error">{errors.doctor}</span>}
           </div>
@@ -129,7 +140,7 @@ export default function Appointments() {
             <label className="form-label">Department</label>
             <select className="form-control" value={form.department} onChange={set('department')}>
               <option value="">Select department</option>
-              {data.departments.map(d => <option key={d.id}>{d.name}</option>)}
+              {[...new Set(doctors.map(d => d.department).filter(Boolean))].map(d => <option key={d}>{d}</option>)}
             </select>
           </div>
           <div className="form-group">
@@ -155,6 +166,13 @@ export default function Appointments() {
             </select>
           </div>
         </div>
+        {/* AppointmentCard preview with props */}
+        {form.patient && form.doctor && (
+          <div style={{ margin: '12px 0', padding: 10, background: 'var(--bg)', borderRadius: 8, fontSize: 13 }}>
+            <p style={{ color: 'var(--text-muted)', marginBottom: 4 }}>Preview:</p>
+            <AppointmentCard patientName={form.patient} doctorName={form.doctor} appointmentDate={form.date || '—'} status={form.status} />
+          </div>
+        )}
         <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 8 }}>
           <button className="btn btn-secondary" onClick={() => setModal(null)}>Cancel</button>
           <button className="btn btn-primary" onClick={handleSave}>{modal === 'add' ? 'Book' : 'Save'}</button>

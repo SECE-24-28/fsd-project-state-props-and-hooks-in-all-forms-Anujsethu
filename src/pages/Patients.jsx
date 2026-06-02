@@ -2,14 +2,23 @@ import React, { useState } from 'react';
 import { Plus, Edit2, Trash2, Eye } from 'lucide-react';
 import SearchBar from '../components/SearchBar';
 import Modal from '../components/Modal';
-import data from '../data/data.json';
+import { useHospital } from '../context/HospitalContext';
 import toast from 'react-hot-toast';
 import './Patients.css';
 
 const empty = { name: '', age: '', gender: 'Male', phone: '', email: '', blood: 'A+', doctor: '', condition: '', status: 'Active' };
 
+// PatientCard component — demonstrates props usage
+function PatientCard({ patientName, patientId, age, disease, status }) {
+  return (
+    <div style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+      <strong>{patientName}</strong> · ID: {patientId} · Age: {age} · {disease} · <span>{status}</span>
+    </div>
+  );
+}
+
 export default function Patients() {
-  const [patients, setPatients] = useState(data.patients);
+  const { patients, addPatient, updatePatient, deletePatient, doctors } = useHospital();
   const [search, setSearch] = useState('');
   const [modal, setModal] = useState(null); // 'add' | 'edit' | 'view'
   const [selected, setSelected] = useState(null);
@@ -27,6 +36,7 @@ export default function Patients() {
     if (!form.name.trim()) e.name = 'Required';
     if (!form.age || form.age < 1) e.age = 'Required';
     if (!form.phone.trim()) e.phone = 'Required';
+    if (form.phone && !/^\d{3}-?\d{4,7}$/.test(form.phone.trim())) e.phone = 'Invalid phone format';
     return e;
   };
 
@@ -38,22 +48,21 @@ export default function Patients() {
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     if (modal === 'add') {
-      setPatients(ps => [...ps, { ...form, id: Date.now(), date: new Date().toISOString().split('T')[0] }]);
+      addPatient(form);
       toast.success('Patient added successfully');
     } else {
-      setPatients(ps => ps.map(p => p.id === selected.id ? { ...form, id: selected.id } : p));
+      updatePatient({ ...form, id: selected.id });
       toast.success('Patient updated successfully');
     }
     setModal(null);
   };
 
   const handleDelete = id => {
-    setPatients(ps => ps.filter(p => p.id !== id));
+    deletePatient(id);
     toast.success('Patient removed');
   };
 
   const set = f => e => setForm(v => ({ ...v, [f]: e.target.value }));
-
   const statusColor = s => s === 'Active' ? 'badge-success' : s === 'Critical' ? 'badge-danger' : 'badge-warning';
 
   return (
@@ -81,14 +90,8 @@ export default function Patients() {
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Patient</th>
-                <th>Age / Gender</th>
-                <th>Blood</th>
-                <th>Doctor</th>
-                <th>Condition</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th>#</th><th>Patient</th><th>Age / Gender</th><th>Blood</th>
+                <th>Doctor</th><th>Condition</th><th>Status</th><th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -164,7 +167,7 @@ export default function Patients() {
             <label className="form-label">Assigned Doctor</label>
             <select className="form-control" value={form.doctor} onChange={set('doctor')}>
               <option value="">Select doctor</option>
-              {data.doctors.map(d => <option key={d.id}>{d.name}</option>)}
+              {doctors.map(d => <option key={d.id}>{d.name}</option>)}
             </select>
           </div>
           <div className="form-group">
@@ -186,7 +189,7 @@ export default function Patients() {
         </div>
       </Modal>
 
-      {/* View Modal */}
+      {/* View Modal — PatientCard used with props */}
       <Modal isOpen={modal === 'view'} onClose={() => setModal(null)} title="Patient Details">
         {selected && (
           <div className="patient-detail">
@@ -198,7 +201,15 @@ export default function Patients() {
                 <span className={`badge ${statusColor(selected.status)}`}>{selected.status}</span>
               </div>
             </div>
-            <div className="detail-grid">
+            {/* PatientCard component with props */}
+            <PatientCard
+              patientName={selected.name}
+              patientId={selected.id}
+              age={selected.age}
+              disease={selected.condition}
+              status={selected.status}
+            />
+            <div className="detail-grid" style={{ marginTop: 12 }}>
               {[['Age', selected.age], ['Gender', selected.gender], ['Blood Group', selected.blood], ['Phone', selected.phone], ['Doctor', selected.doctor], ['Condition', selected.condition], ['Admitted', selected.date]].map(([k, v]) => (
                 <div key={k} className="detail-item">
                   <p className="detail-label">{k}</p>

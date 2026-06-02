@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider, AuthProvider, useAuth } from './context/AppContext';
+import { HospitalProvider } from './context/HospitalContext';
 import ProtectedRoute, { AdminRoute, PatientRoute } from './routes/ProtectedRoute';
 import AppLayout from './routes/AppLayout';
 
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
+        <HospitalProvider>
         <BrowserRouter>
           <Toaster
             position="top-right"
@@ -94,6 +96,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
+        </HospitalProvider>
       </AuthProvider>
     </ThemeProvider>
   );

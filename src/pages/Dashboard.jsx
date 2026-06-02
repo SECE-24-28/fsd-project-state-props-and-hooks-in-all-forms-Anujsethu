@@ -2,15 +2,9 @@ import React from 'react';
 import { Users, Stethoscope, Calendar, DollarSign, TrendingUp, Clock } from 'lucide-react';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import DashboardCard from '../components/DashboardCard';
+import { useHospital } from '../context/HospitalContext';
 import data from '../data/data.json';
 import './Dashboard.css';
-
-const stats = [
-  { title: 'Total Patients', value: '1,284', subtitle: '48 admitted today', icon: Users, color: '#0EA5E9', trend: 12 },
-  { title: 'Total Doctors', value: '86', subtitle: '72 on duty today', icon: Stethoscope, color: '#8B5CF6', trend: 4 },
-  { title: "Today's Appointments", value: '34', subtitle: '8 pending confirmation', icon: Calendar, color: '#22C55E', trend: 8 },
-  { title: 'Monthly Revenue', value: '$61K', subtitle: 'vs $58K last month', icon: DollarSign, color: '#F59E0B', trend: 5 },
-];
 
 const activities = [
   { icon: '👤', text: 'New patient Alice Johnson registered', time: '5 min ago', color: '#0EA5E9' },
@@ -21,11 +15,36 @@ const activities = [
 ];
 
 export default function Dashboard() {
-  const upcoming = data.appointments.filter(a => a.status !== 'Completed').slice(0, 5);
+  const { patients, doctors, appointments, billing } = useHospital();
+
+  const totalRevenue = billing.reduce((s, b) => s + b.amount, 0);
+  const todayAppts = appointments.filter(a => a.status !== 'Completed');
+  const pending = appointments.filter(a => a.status === 'Pending').length;
+
+  // Session info
+  const loginTime = sessionStorage.getItem('hms_login_time');
+  const sessionRole = sessionStorage.getItem('hms_session_role');
+
+  const stats = [
+    { title: 'Total Patients', value: patients.length.toLocaleString(), subtitle: `${patients.filter(p => p.status === 'Active').length} active`, icon: Users, color: '#0EA5E9', trend: 12 },
+    { title: 'Total Doctors', value: doctors.length.toLocaleString(), subtitle: `${doctors.filter(d => d.status === 'Available').length} available now`, icon: Stethoscope, color: '#8B5CF6', trend: 4 },
+    { title: "Today's Appointments", value: todayAppts.length.toString(), subtitle: `${pending} pending confirmation`, icon: Calendar, color: '#22C55E', trend: 8 },
+    { title: 'Total Revenue', value: `$${(totalRevenue / 1000).toFixed(0)}K`, subtitle: `${billing.filter(b => b.status === 'Paid').length} invoices paid`, icon: DollarSign, color: '#F59E0B', trend: 5 },
+  ];
+
+  const upcoming = appointments.filter(a => a.status !== 'Completed').slice(0, 5);
 
   return (
     <div className="dashboard">
-      {/* Stats */}
+      {/* Session info bar */}
+      {loginTime && (
+        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8, display: 'flex', gap: 16 }}>
+          <span>🟢 Session active · Role: <strong>{sessionRole}</strong></span>
+          <span>Login time: {new Date(loginTime).toLocaleTimeString()}</span>
+        </div>
+      )}
+
+      {/* Stats — DashboardCard receives props: title, value, subtitle, icon, color, trend */}
       <div className="stats-grid">
         {stats.map(s => <DashboardCard key={s.title} {...s} />)}
       </div>
@@ -86,22 +105,15 @@ export default function Dashboard() {
 
       {/* Bottom row */}
       <div className="bottom-row">
-        {/* Upcoming appointments */}
         <div className="card">
           <div className="chart-header" style={{ marginBottom: 16 }}>
             <h3 className="chart-title">Upcoming Appointments</h3>
-            <span className="badge badge-primary">{upcoming.length} today</span>
+            <span className="badge badge-primary">{upcoming.length} pending</span>
           </div>
           <div className="table-wrapper">
             <table>
               <thead>
-                <tr>
-                  <th>Patient</th>
-                  <th>Doctor</th>
-                  <th>Time</th>
-                  <th>Type</th>
-                  <th>Status</th>
-                </tr>
+                <tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Type</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {upcoming.map(a => (
@@ -122,7 +134,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Activity */}
         <div className="card activity-card">
           <h3 className="chart-title" style={{ marginBottom: 16 }}>Recent Activity</h3>
           <div className="activity-list">
